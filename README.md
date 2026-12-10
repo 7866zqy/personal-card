@@ -1,8 +1,12 @@
-# 个人名片 · 张覃勇
+﻿# 个人名片 · 张覃勇
 
 一个用 **HTML / CSS / JavaScript** 手写的个人名片网页，无框架、无外部依赖、无外部图片，双击 `index.html` 即可打开。
 
 **在线预览 → https://7866zqy.github.io/personal-card/**
+
+![桌面效果](preview/desktop.png)
+
+<img src="preview/mobile.png" width="280" alt="手机效果">
 
 ---
 

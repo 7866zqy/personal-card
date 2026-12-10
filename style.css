@@ -1,0 +1,354 @@
+﻿/* ============================================================
+   个人名片 · 深色静谧风
+   结构：index.html（内容） + style.css（样式） + script.js（交互）
+   想改颜色，只改下面的 :root 变量即可
+   ============================================================ */
+
+:root {
+  --bg:      #0a0a0b;                 /* 背景：近黑，不用纯黑 */
+  --paper:   #f1eee7;                 /* 文字：米白，比纯白柔和 */
+  --muted:   #8d8a83;                 /* 次要文字 */
+  --faint:   rgba(241, 238, 231, .13);/* 细线 */
+  --seal:    #b23a2c;                 /* 朱红，全局唯一彩色 */
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(18px, 5vw, 64px);
+  background: var(--bg);
+  color: var(--paper);
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 颗粒纹理：让深色底不发"塑料感" */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 鼠标跟随柔光 */
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--x, 50%) var(--y, 30%),
+              rgba(178, 58, 44, .13), transparent 62%);
+  transition: background .18s linear;
+}
+
+/* ================= 名片主体 ================= */
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(940px, 100%);
+  min-width: 0;
+  padding: clamp(26px, 4.4vw, 60px);
+  border: 1px solid var(--faint);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 45%);
+}
+
+/* 四角十字标记 */
+.tick { position: absolute; width: 9px; height: 9px; opacity: .55; }
+.tick::before, .tick::after { content: ""; position: absolute; background: var(--muted); }
+.tick::before { left: 0; top: 4px; width: 9px; height: 1px; }
+.tick::after  { top: 0; left: 4px; height: 9px; width: 1px; }
+.tl { left: -5px;  top: -5px; }
+.tr { right: -5px; top: -5px; }
+.bl { left: -5px;  bottom: -5px; }
+.br { right: -5px; bottom: -5px; }
+
+/* ================= 顶部小字 ================= */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--faint);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.status { display: inline-flex; align-items: center; gap: 9px; }
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--seal);
+  box-shadow: 0 0 0 0 rgba(178, 58, 44, .55);
+  animation: pulse 2.6s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(178, 58, 44, .5); }
+  70%  { box-shadow: 0 0 0 7px rgba(178, 58, 44, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(178, 58, 44, 0); }
+}
+
+/* ================= 姓名区 ================= */
+.identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(16px, 4vw, 48px);
+  margin-top: clamp(24px, 3.6vw, 46px);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(48px, 7.6vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .04em;
+  /* 姓名字体：想换宋体/黑体，改这一行 */
+  font-family: "Microsoft YaHei", "微软雅黑", "SimHei", sans-serif;
+}
+
+.en {
+  margin: 16px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .46em;
+  color: var(--muted);
+}
+
+/* 朱红方印 */
+.seal {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(62px, 6.6vw, 86px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: "SimSun", "宋体", serif;
+  font-size: clamp(30px, 3.2vw, 42px);
+  background: linear-gradient(155deg, #c04733, #9d2f20);
+  border: 1px solid rgba(255, 255, 255, .18);
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 30px -12px rgba(178, 58, 44, .7);
+  transition: transform .6s var(--ease);
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255, 255, 255, .26);
+}
+
+.seal:hover { transform: rotate(0deg) scale(1.03); }
+
+/* ================= 简介 + 信息表 ================= */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(24px, 3.4vw, 38px);
+}
+
+.bio {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 15.5px;
+  line-height: 2.05;
+  color: #bab6ae;
+}
+
+/* 右侧信息表：像产品规格表一样克制 */
+.spec {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+
+.spec > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--faint);
+}
+
+.spec > div:first-child { padding-top: 4px; }
+
+.spec dt {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: var(--muted);
+}
+
+.spec dd {
+  margin: 0;
+  font-size: 13.5px;
+  letter-spacing: .02em;
+  color: #d6d2ca;
+  text-align: right;
+}
+
+/* ================= 联系方式 ================= */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--faint);
+  border-bottom: 1px solid var(--faint);
+}
+
+.contact a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact a + a {
+  padding-left: clamp(18px, 3vw, 34px);
+  border-left: 1px solid var(--faint);
+}
+
+.contact .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+
+.contact .v {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+
+/* 悬停下划线从左侧展开 */
+.contact .v::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+
+.contact a:hover .v::after { transform: scaleX(1); }
+
+.arrow {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  font-size: 14px;
+  color: var(--muted);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: all .45s var(--ease);
+}
+
+.contact a:hover .arrow { opacity: 1; transform: translate(0, 0); }
+
+/* ================= 底部 ================= */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(22px, 3vw, 32px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+
+/* ================= 入场动画 ================= */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rise .9s var(--ease) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= 复制提示 ================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  z-index: 20;
+  padding: 10px 18px;
+  background: var(--paper);
+  color: #0a0a0b;
+  font-size: 13px;
+  letter-spacing: .04em;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: all .35s var(--ease);
+  pointer-events: none;
+}
+
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ================= 响应式 ================= */
+@media (max-width: 720px) {
+  .identity { gap: 16px; }
+  .seal { width: 58px; font-size: 27px; }
+  .intro { grid-template-columns: 1fr; gap: 26px; }
+  .contact { grid-template-columns: 1fr; }
+  .contact a + a {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--faint);
+  }
+  .foot { flex-direction: column; gap: 6px; }
+  .bio { font-size: 15px; }
+}
+
+/* 尊重"减少动态效果"的系统设置 */
+@media (prefers-reduced-motion: reduce) {
+  .rise, .dot, .seal { animation: none !important; transition: none !important; }
+  .rise { opacity: 1; transform: none; }
+  .glow { display: none; }
+}

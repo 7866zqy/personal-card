@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张覃勇 · 个人名片</title>
+  <meta name="description" content="张覃勇 — 计算机应用技术专业学生，关注界面设计与前端实现。">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 鼠标跟随的柔光 -->
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <!-- 四角十字标记 -->
+    <span class="tick tl" aria-hidden="true"></span>
+    <span class="tick tr" aria-hidden="true"></span>
+    <span class="tick bl" aria-hidden="true"></span>
+    <span class="tick br" aria-hidden="true"></span>
+
+    <!-- 顶部信息条 -->
+    <header class="topbar rise" style="--d:.05s">
+      <span class="status"><i class="dot"></i>正在学习中 · OPEN TO LEARN</span>
+      <span class="clock" id="clock">--:--:--</span>
+    </header>
+
+    <!-- 姓名区 -->
+    <div class="identity">
+      <div class="identity-main">
+        <!-- ① 专业 / 年级 / 班级 -->
+        <p class="eyebrow rise" style="--d:.12s">计算机应用技术 · 2025 级 4 班</p>
+        <!-- ② 姓名 -->
+        <h1 class="name rise" style="--d:.2s">张覃勇</h1>
+        <p class="en rise" style="--d:.28s">ZHANG QINYONG</p>
+      </div>
+
+      <!-- 印章 -->
+      <!-- ③ 印章里的字（一般用姓） -->
+      <div class="seal rise" style="--d:.3s" aria-hidden="true">张</div>
+    </div>
+
+    <!-- 简介 + 右侧信息表 -->
+    <div class="intro">
+      <!-- ④ 一句话简介：换成你自己的话 -->
+      <p class="bio rise" style="--d:.36s">
+        一名在学的计算机应用技术专业学生。喜欢把界面做得干净、有秩序，
+        相信留白也是一种信息。日常在写 HTML 与 CSS，也在补 Java 和数据结构的基础。
+      </p>
+
+      <dl class="spec rise" style="--d:.44s">
+        <div><dt>方向</dt><dd>Web 前端 · 界面设计</dd></div>
+        <div><dt>工具</dt><dd>VS Code · HTML / CSS</dd></div>
+        <div><dt>在学</dt><dd>Java · 数据结构</dd></div>
+        <div><dt>状态</dt><dd>在读 · 开放交流</dd></div>
+      </dl>
+    </div>
+
+    <!-- 联系方式（点击即复制） -->
+    <section class="contact rise" style="--d:.52s">
+      <!-- ⑤ 电话：href 和 data-copy 两处都要改 -->
+      <a href="tel:13800000000" data-copy="13800000000" aria-label="拨打电话，或点击复制">
+        <span class="k">TEL / 电话</span>
+        <span class="v">138 0000 0000</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <!-- ⑥ 邮箱：href 和 data-copy 两处都要改 -->
+      <a href="mailto:zhangqinyong@example.com" data-copy="zhangqinyong@example.com" aria-label="发送邮件，或点击复制">
+        <span class="k">MAIL / 邮箱</span>
+        <span class="v">zhangqinyong@example.com</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="foot rise" style="--d:.6s">
+      <span>HAND-CODED IN VS CODE</span>
+      <span>2025 · CHINA</span>
+    </footer>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
